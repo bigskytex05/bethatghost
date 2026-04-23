@@ -1,0 +1,52 @@
+services:
+  mock_vault:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "vault.mock_vault_server"]
+    environment:
+      VAULT_HOST: "0.0.0.0"
+      VAULT_PORT: "8080"
+      RESEND_API_KEY: "${RESEND_API_KEY:-}"
+      FROM_EMAIL: "${FROM_EMAIL:-}"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/execute", "-X", "POST", "-d", "{}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - bethatghost_net
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "orchestrator.main"]
+    environment:
+      BETHATGHOST_DB_URL: "sqlite+pysqlite:////app/data/orchestrator.db"
+      BETHATGHOST_SCHEDULER_JSON: "/app/scheduler.json"
+      BETHATGHOST_VAULT_EXECUTE_URL: "http://mock_vault:8080/execute"
+      BETHATGHOST_FAILURE_WEBHOOK_URL: "${BETHATGHOST_FAILURE_WEBHOOK_URL:-}"
+      BETHATGHOST_KERNEL_PUBLIC_KEY: "${BETHATGHOST_KERNEL_PUBLIC_KEY:-}"
+      KERNEL_PRIVATE_KEY_B64: "${KERNEL_PRIVATE_KEY_B64:-}"
+      USER_PUBLIC_KEY_B64: "${USER_PUBLIC_KEY_B64:-}"
+      MANIFEST_PATH: "/app/manifest.json"
+      MANIFEST_SIG_PATH: "/app/manifest.sig"
+      TWILIO_ACCOUNT_SID: "${TWILIO_ACCOUNT_SID:-}"
+      TWILIO_AUTH_TOKEN: "${TWILIO_AUTH_TOKEN:-}"
+      TWILIO_FROM_NUMBER: "${TWILIO_FROM_NUMBER:-}"
+    volumes:
+      - orchestrator_data:/app/data
+    depends_on:
+      mock_vault:
+        condition: service_healthy
+    networks:
+      - bethatghost_net
+
+networks:
+  bethatghost_net:
+    driver: bridge
+
+volumes:
+  orchestrator_data:

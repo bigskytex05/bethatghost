@@ -1,0 +1,46 @@
+{
+  "tasks": [
+    {
+      "id": "send-test-message-20260422-104500",
+      "manifest_id": "manifest-v1",
+      "intent_id": "intent-send-message",
+      "run_at": "2026-04-22T15:45:00+00:00",
+      "max_attempts": 5,
+      "payload": {
+        "manifest_id": "manifest-v1",
+        "action": "send_message",
+        "recipient": "ops@example.com",
+        "body": "Blackbox scheduler test message",
+        "channel": "email"
+      }
+    },
+    {
+      "id": "send-test-message-20260422-174100",
+      "manifest_id": "manifest-v1",
+      "intent_id": "intent-send-message",
+      "run_at": "2026-04-22T17:41:00+00:00",
+      "max_attempts": 5,
+      "payload": {
+        "manifest_id": "manifest-v1",
+        "action": "send_message",
+        "recipient": "ops@example.com",
+        "body": "Blackbox scheduler test message (mock vault)",
+        "channel": "email"
+      }
+    },
+    {
+      "id": "send-test-message-20260422-174232",
+      "manifest_id": "manifest-v1",
+      "intent_id": "intent-send-message",
+      "run_at": "2026-04-22T17:43:32+00:00",
+      "max_attempts": 5,
+      "payload": {
+        "manifest_id": "manifest-v1",
+        "action": "send_message",
+        "recipient": "bigskytex05@gmail.com",
+        "body": "Test message from bethatghost orchestrator",
+        "channel": "email"
+      }
+    }
+  ]
+}

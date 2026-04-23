@@ -1,0 +1,29 @@
+{
+  "manifest_id": "manifest-v1",
+  "version": "1",
+  "intents": [
+    {
+      "id": "intent-send-message",
+      "description": "Send a final text message to approved recipients.",
+      "allowed_modalities": ["text"],
+      "allowed_recipients": ["+15551234567"],
+      "time_windows": null
+    },
+    {
+      "id": "intent-voice-farewell",
+      "description": "Place a farewell phone call.",
+      "allowed_modalities": ["voice"],
+      "allowed_recipients": ["+15551234567"],
+      "time_windows": [
+        {"start_hour": 8, "end_hour": 20}
+      ]
+    },
+    {
+      "id": "intent-notify-agent",
+      "description": "Notify a downstream agent of post-mortem state.",
+      "allowed_modalities": ["a2a"],
+      "allowed_recipients": null,
+      "time_windows": null
+    }
+  ]
+}

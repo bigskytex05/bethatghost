@@ -1,0 +1,24 @@
+[Unit]
+Description=bethatghost Orchestrator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/bigskytex/bethatghost
+Environment=BETHATGHOST_DB_URL=sqlite+pysqlite:///./orchestrator.db
+Environment=BETHATGHOST_SCHEDULER_JSON=/home/bigskytex/bethatghost/scheduler.json
+Environment=BETHATGHOST_VAULT_EXECUTE_URL=http://127.0.0.1:8080/execute
+ExecStart=/home/bigskytex/bethatghost/.venv/bin/python -m orchestrator.main
+Restart=always
+RestartSec=2
+TimeoutStopSec=15
+KillSignal=SIGINT
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/bigskytex/bethatghost
+
+[Install]
+WantedBy=default.target
